@@ -1,0 +1,40 @@
+2026-12-25 16:01:56.179 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:36 - 抽取关键字: ['统计去年各地区的销售总额', '统计', '销售总额', '地区']
+2026-12-25 16:02:00.340 | INFO     | request_id - 1 | app.agent.nodes.recall_column:recall_column:39 - 召回字段信息扩展关键词：['统计去年各地区的销售总额', '统计', '销售日期', '销售总额', '销售金额', '地区']
+2026-12-25 16:02:02.010 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:36 - 召回指标信息扩展关键词：['统计去年各地区的销售总额', '统计', '交易总额', '销售总额', '成交总额', '销售总金额', '销售金额', '销售收入', 'GMV', '地区', '销售额']
+2026-12-25 16:02:04.997 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:36 - 召回字段取值扩展关键词：['统计去年各地区的销售总额', '统计', '上一年', '去年', '销售总额', '地区', '上年度']
+2026-12-25 16:02:06.824 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:47 - 召回字段取值：[]
+2026-12-25 16:02:59.535 | INFO     | request_id - 1 | app.agent.nodes.recall_column:recall_column:53 - 召回字段信息：['fact_order.order_amount', 'fact_order.order_quantity', 'fact_order.date_id', 'dim_date.date_id', 'dim_region.region_name', 'dim_region.province', 'dim_region.country']
+2026-12-25 16:03:21.632 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:48 - 召回指标信息：['GMV', 'AOV']
+2026-12-25 16:03:22.974 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:88 - 合并召回信息: 表信息-['fact_order', 'dim_date', 'dim_region'],指标信息-['GMV', 'AOV']
+2026-12-25 16:03:24.677 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:35 - 过滤后的指标: ['GMV']
+2026-12-25 16:03:28.033 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:45 - 过滤后的表信息: ['fact_order', 'dim_region']
+2026-12-25 16:03:28.177 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:32 - 额外上下文信息：数据库信息-{'version': '8.0.46', 'dialect': 'mysql'} 日期信息-{'date': '2026-12-25', 'weekday': 'Friday', 'quarter': 'Q4'}
+2026-12-25 16:03:30.814 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:39 - 生成的SQL: SELECT r.region_name AS 地区, SUM(f.order_amount) AS 销售总额 FROM fact_order f JOIN dim_region r ON f.region_id = r.region_id WHERE f.date_id BETWEEN 20250101 AND 20251231 GROUP BY r.region_name ORDER BY 销售总额 DESC
+2026-12-25 16:03:31.171 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:19 - SQL验证成功: SELECT r.region_name AS 地区, SUM(f.order_amount) AS 销售总额 FROM fact_order f JOIN dim_region r ON f.region_id = r.region_id WHERE f.date_id BETWEEN 20250101 AND 20251231 GROUP BY r.region_name ORDER BY 销售总额 DESC
+2026-12-25 16:03:31.308 | INFO     | request_id - 1 | app.agent.nodes.execute_sql:execute_sql:21 - 执行SQL结果: [{'地区': '华东', '销售总额': 107373.0}, {'地区': '华南', '销售总额': 70202.0}, {'地区': '华北', '销售总额': 41099.5}, {'地区': '西南', '销售总额': 31528.0}, {'地区': '华中', '销售总额': 28957.0}]
+2026-12-30 17:47:57.896 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:41 - 抽取关键字: ['统计', '地区', '销售总额', '统计去年各地区的销售总额']
+2026-12-30 17:48:00.560 | INFO     | request_id - 1 | app.agent.nodes.recall_column:recall_column:42 - 召回字段信息扩展关键词：['销售日期', '统计', '地区', '销售总额', '统计去年各地区的销售总额', '销售金额']
+2026-12-30 17:48:01.303 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:36 - 召回指标信息扩展关键词：['销售收入', '销售额', '统计', '地区', '销售总额', '统计去年各地区的销售总额', '销售金额', '成交总额', '交易额', 'GMV', '成交金额']
+2026-12-30 17:48:02.109 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:36 - 召回字段取值扩展关键词：['各地区', '上年度', '统计', '去年', '地区', '统计去年各地区的销售总额', '销售总额', '上一年', '全部地区']
+2026-12-30 17:48:02.365 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:47 - 召回字段取值：[]
+2026-12-30 17:48:05.634 | INFO     | request_id - 1 | app.agent.nodes.recall_column:recall_column:58 - 召回字段信息：['fact_order.date_id', 'dim_date.date_id', 'fact_order.order_amount', 'fact_order.order_quantity', 'dim_region.region_name', 'dim_region.province', 'dim_region.country']
+2026-12-30 17:48:06.194 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:48 - 召回指标信息：['GMV', 'AOV']
+2026-12-30 17:48:06.742 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:88 - 合并召回信息: 表信息-['fact_order', 'dim_date', 'dim_region'],指标信息-['GMV', 'AOV']
+2026-12-30 17:48:08.542 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:35 - 过滤后的指标: ['GMV']
+2026-12-30 17:48:09.724 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:46 - 过滤后的表信息: ['fact_order', 'dim_region']
+2026-12-30 17:48:09.757 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:33 - 额外上下文信息：数据库信息-{'version': '8.0.46', 'dialect': 'mysql'} 日期信息-{'date': '2026-12-30', 'weekday': 'Wednesday', 'quarter': 'Q4'}
+2026-12-30 17:48:09.758 | ERROR    | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:56 - 生成SQL失败: name 'llm' is not defined
+2026-12-30 17:49:08.817 | INFO     | request_id - 1 | app.agent.nodes.extract_keywords:extract_keywords:41 - 抽取关键字: ['地区', '统计', '销售总额', '统计去年各地区的销售总额']
+2026-12-30 17:49:11.002 | INFO     | request_id - 1 | app.agent.nodes.recall_column:recall_column:42 - 召回字段信息扩展关键词：['统计去年各地区的销售总额', '统计', '销售总额', '销售金额', '地区', '销售日期']
+2026-12-30 17:49:11.681 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:36 - 召回指标信息扩展关键词：['GMV', '统计去年各地区的销售总额', '成交总额', '统计', '销售收入', '销售总额', '销售金额', '销售额', '地区', '交易额']
+2026-12-30 17:49:12.492 | INFO     | request_id - 1 | app.agent.nodes.recall_column:recall_column:58 - 召回字段信息：['fact_order.order_amount', 'fact_order.order_quantity', 'dim_region.region_name', 'dim_region.province', 'dim_region.country', 'fact_order.date_id', 'dim_date.date_id']
+2026-12-30 17:49:12.559 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:36 - 召回字段取值扩展关键词：['统计去年各地区的销售总额', '去年', '上一年度', '去年度', '统计', '销售总额', '地区', '上一年']
+2026-12-30 17:49:12.594 | INFO     | request_id - 1 | app.agent.nodes.recall_value:recall_value:47 - 召回字段取值：[]
+2026-12-30 17:49:13.878 | INFO     | request_id - 1 | app.agent.nodes.recall_metric:recall_metric:48 - 召回指标信息：['GMV', 'AOV']
+2026-12-30 17:49:13.984 | INFO     | request_id - 1 | app.agent.nodes.merge_retrieved_info:merge_retrieved_info:88 - 合并召回信息: 表信息-['fact_order', 'dim_region', 'dim_date'],指标信息-['GMV', 'AOV']
+2026-12-30 17:49:15.414 | INFO     | request_id - 1 | app.agent.nodes.filter_metric:filter_metric:35 - 过滤后的指标: ['GMV']
+2026-12-30 17:49:18.104 | INFO     | request_id - 1 | app.agent.nodes.filter_table:filter_table:46 - 过滤后的表信息: ['fact_order', 'dim_region']
+2026-12-30 17:49:18.374 | INFO     | request_id - 1 | app.agent.nodes.add_extra_context:add_extra_context:33 - 额外上下文信息：数据库信息-{'version': '8.0.46', 'dialect': 'mysql'} 日期信息-{'date': '2026-12-30', 'weekday': 'Wednesday', 'quarter': 'Q4'}
+2026-12-30 17:49:20.553 | INFO     | request_id - 1 | app.agent.nodes.generate_sql:generate_sql:39 - 生成的SQL: SELECT r.region_name AS 地区, SUM(o.order_amount) AS 销售总额 FROM fact_order o JOIN dim_region r ON o.region_id = r.region_id WHERE o.date_id BETWEEN 20250101 AND 20251231 GROUP BY r.region_name ORDER BY 销售总额 DESC;
+2026-12-30 17:49:20.765 | INFO     | request_id - 1 | app.agent.nodes.validate_sql:validate_sql:19 - SQL验证成功: SELECT r.region_name AS 地区, SUM(o.order_amount) AS 销售总额 FROM fact_order o JOIN dim_region r ON o.region_id = r.region_id WHERE o.date_id BETWEEN 20250101 AND 20251231 GROUP BY r.region_name ORDER BY 销售总额 DESC;
+2026-12-30 17:49:20.770 | INFO     | request_id - 1 | app.agent.nodes.execute_sql:execute_sql:21 - 执行SQL结果: [{'地区': '华东', '销售总额': 107373.0}, {'地区': '华南', '销售总额': 70202.0}, {'地区': '华北', '销售总额': 41099.5}, {'地区': '西南', '销售总额': 31528.0}, {'地区': '华中', '销售总额': 28957.0}]
